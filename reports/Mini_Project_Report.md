@@ -53,16 +53,16 @@ Nhằm cung cấp thêm các ranh giới phi tuyến trực quan giúp mô hình
 
 1. **Độ lệch sinh học môi trường tối ưu (Biological Deviations):**
    Cá sinh trưởng tốt nhất ở nhiệt độ $28.0^\circ\text{C}$ và độ pH $7.5$. Các biến độ lệch tuyệt đối được tính toán như sau:
-   $$\text{pH\_Deviation} = |\text{pH} - 7.5|$$
-   $$\text{Temp\_Deviation} = |\text{Water\_Temp\_C} - 28.0|$$
+   $$\text{pH Deviation} = |\text{pH} - 7.5|$$
+   $$\text{Temperature Deviation} = |\text{Water Temperature} - 28.0|$$
 2. **Cảnh báo thiếu Oxy sinh học (Low Oxygen Indicator):**
    Khi lượng oxy hòa tan giảm xuống dưới ngưỡng $5.0 \text{ mg/L}$, cá sẽ rơi vào trạng thái stress sinh học nghiêm trọng do thiếu oxy (hypoxia). Đặc trưng nhị phân được tạo ra:
-   $$\text{Low\_Oxygen} = \begin{cases} 1 & \text{nếu } \text{Dissolved\_Oxygen\_mgL} < 5.0 \\ 0 & \text{nếu } \text{Dissolved\_Oxygen\_mgL} \geq 5.0 \end{cases}$$
+   $$\text{Low Oxygen Indicator} = \begin{cases} 1 & \text{nếu } \text{Dissolved Oxygen} < 5.0 \\ 0 & \text{nếu } \text{Dissolved Oxygen} \geq 5.0 \end{cases}$$
 3. **Chỉ số phân bổ tài nguyên trên đầu cá (Cost Normalization):**
    Để trung hòa sự khác biệt về mật độ nuôi giữa các ao, tổng chi phí điện năng (`Electricity_kWh`) và chi phí lao động (`Labor_Cost_million_VND`) được phân bổ trực tiếp trên mỗi đầu cá trong ao:
-   $$\text{Total\_Fish} = \text{Stocking\_Density\_fish\_m2} \times \text{Pond\_Size\_m2}$$
-   $$\text{Electricity\_per\_fish} = \frac{\text{Electricity\_kWh}}{\text{Total\_Fish}}$$
-   $$\text{Labor\_cost\_per\_fish} = \frac{\text{Labor\_Cost\_million\_VND}}{\text{Total\_Fish}}$$
+   $$\text{Total Fish} = \text{Stocking Density} \times \text{Pond Size}$$
+   $$\text{Electricity per Fish} = \frac{\text{Electricity Consumption}}{\text{Total Fish}}$$
+   $$\text{Labor Cost per Fish} = \frac{\text{Labor Cost}}{\text{Total Fish}}$$
 
 ### Ma trận tương quan đặc trưng
 Sau khi tích hợp các đặc trưng mới, ma trận tương quan được biểu diễn dưới đây:

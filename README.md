@@ -83,7 +83,7 @@ Dự án áp dụng quy trình xử lý dữ liệu chuẩn để chống rò r�
 * **Loại bỏ Target Leakage:** Hai biến hậu nghiệm `Profit_million_VND` và `Survival_Rate_percent` được chủ động loại bỏ khỏi danh sách các thuộc tính huấn luyện vì lợi nhuận được dùng trực tiếp để phân nhãn hiệu quả (`Efficiency`).
 * **Điền khuyết thiếu theo nhóm (Grouped Imputation):** Điền giá trị thiếu của `Dissolved_Oxygen_mgL` bằng giá trị trung vị phân theo nhóm `Farm_Type` (Smart vs Traditional). Thống kê này được tính toán **chỉ trên tập Train** và ánh xạ sang tập Test để tránh rò rỉ dữ liệu.
 * **Thiết kế đặc trưng nâng cao:**
-  * **Độ lệch sinh học:** `pH_Deviation` ($|pH - 7.5|$), `Temp_Deviation` ($|Water\_Temp\_C - 28.0|$), và biến cảnh báo an toàn sinh học `Low_Oxygen` ($DO < 5.0$).
+  * **Độ lệch sinh học:** `pH_Deviation` ($|pH - 7.5|$), `Temp_Deviation` ($|\text{Water Temperature} - 28.0|$), và biến cảnh báo an toàn sinh học `Low_Oxygen` ($DO < 5.0$).
   * **Chỉ số chi phí đầu con:** `Electricity_per_fish` (Điện năng/con cá), `Labor_cost_per_fish` (Chi phí lao động/con cá).
 
 ---
