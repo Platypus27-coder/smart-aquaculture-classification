@@ -2,6 +2,8 @@
 
 Dự án nghiên cứu xây dựng quy trình Khoa học Dữ liệu tiêu chuẩn nhằm phân tích, thiết kế đặc trưng chuyên ngành và huấn luyện các mô hình học máy (Logistic Regression và Random Forest) để dự báo sớm mức độ hiệu quả hoạt động của trang trại nuôi cá dựa trên các thông số vận hành ban đầu.
 
+📄 **Xem Báo cáo Dự án đầy đủ bằng tiếng Việt tại đây:** [Báo cáo Dự án (Mini_Project_Report.md)](reports/Mini_Project_Report.md)
+
 ---
 
 ## 👥 Thành viên thực hiện (Nhóm 7)
