@@ -57,7 +57,7 @@ Nhằm cung cấp thêm các ranh giới phi tuyến trực quan giúp mô hình
    $$\text{Temperature Deviation} = |\text{Water Temperature} - 28.0|$$
 2. **Cảnh báo thiếu Oxy sinh học (Low Oxygen Indicator):**
    Khi lượng oxy hòa tan giảm xuống dưới ngưỡng $5.0 \text{ mg/L}$, cá sẽ rơi vào trạng thái stress sinh học nghiêm trọng do thiếu oxy (hypoxia). Đặc trưng nhị phân được tạo ra:
-   $$\text{Low Oxygen Indicator} = \begin{cases} 1 & \text{nếu } \text{Dissolved Oxygen} < 5.0 \\ 0 & \text{nếu } \text{Dissolved Oxygen} \geq 5.0 \end{cases}$$
+   $$\text{Low Oxygen Indicator} = \begin{cases} 1 & \text{nếu } \text{Dissolved Oxygen} < 5.0 \\\\ 0 & \text{nếu } \text{Dissolved Oxygen} \geq 5.0 \end{cases}$$
 3. **Chỉ số phân bổ tài nguyên trên đầu cá (Cost Normalization):**
    Để trung hòa sự khác biệt về mật độ nuôi giữa các ao, tổng chi phí điện năng (`Electricity_kWh`) và chi phí lao động (`Labor_Cost_million_VND`) được phân bổ trực tiếp trên mỗi đầu cá trong ao:
    $$\text{Total Fish} = \text{Stocking Density} \times \text{Pond Size}$$
