@@ -25,11 +25,14 @@ Dự án nghiên cứu xây dựng quy trình Khoa học Dữ liệu tiêu chu�
 │   └── fish_farming_efficiency_dataset.csv            # Bộ dữ liệu gốc (1502 bản ghi)
 ├── notebooks/
 │   └── MiniProject_NuoiCa_1option_GoogleColab.ipynb  # File phân tích cốt lõi (Jupyter Notebook)
+├── reports/                                           # Báo cáo và kết quả trực quan hóa dữ liệu
+│   └── figures/                                       # Thư mục lưu trữ biểu đồ xuất ra tự động (.png)
 ├── src/                                               # Mã nguồn mô-đun hóa đạt chuẩn sản xuất
 │   ├── __init__.py                                    # Khởi tạo package src
 │   ├── preprocessing.py                               # Các hàm mã hóa và điền khuyết thiếu theo nhóm
 │   ├── features.py                                    # Các đặc trưng nâng cao (Deviations, Cost/fish)
-│   └── models.py                                      # Huấn luyện mô hình, Cross-Validation, Error Analysis
+│   ├── models.py                                      # Huấn luyện mô hình, Cross-Validation, Error Analysis
+│   └── visualization.py                               # Mô-đun phụ trách vẽ và tự động lưu biểu đồ
 ├── .gitignore                                         # Cấu hình bỏ qua tệp tin rác của Python/Jupyter
 ├── README.md                                          # Tài liệu đặc tả dự án này
 ├── requirements.txt                                   # Danh sách các thư viện dependencies
