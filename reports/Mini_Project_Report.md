@@ -42,7 +42,8 @@ Giá trị oxy hòa tan trong nước phụ thuộc mật thiết vào loại h�
 Do đó, tiến trình nghiên cứu thiết kế lớp `GroupedImputer`:
 1. Phân tách tập dữ liệu thành `Train` và `Test` trước khi điền khuyết.
 2. Tính toán giá trị trung vị (median) của `Dissolved_Oxygen_mgL` phân tách theo từng nhóm `Farm_Type` **chỉ dựa trên tập Train**:
-   $$\text{Median}_{\text{Smart}} \approx 6.85 \text{ mg/L}, \quad \text{Median}_{\text{Traditional}} \approx 5.76 \text{ mg/L}$$
+   * Nhóm trang trại công nghệ cao (Smart): $\text{Median}_{\text{Smart}} \approx 6.85 \text{ mg/L}$
+   * Nhóm trang trại truyền thống (Traditional): $\text{Median}_{\text{Traditional}} \approx 5.76 \text{ mg/L}$
 3. Áp dụng các giá trị trung vị này để điền khuyết thiếu độc lập vào tập Train và tập Test tương ứng. Điều này ngăn ngừa hoàn toàn hiện tượng **Data Leakage**.
 
 ### 3.2. Loại bỏ rò rỉ mục tiêu (Target Leakage Removal)
@@ -53,16 +54,16 @@ Nhằm cung cấp thêm các ranh giới phi tuyến trực quan giúp mô hình
 
 1. **Độ lệch sinh học môi trường tối ưu (Biological Deviations):**
    Cá sinh trưởng tốt nhất ở nhiệt độ $28.0^\circ\text{C}$ và độ pH $7.5$. Các biến độ lệch tuyệt đối được tính toán như sau:
-   $$\text{pH Deviation} = |\text{pH} - 7.5|$$
-   $$\text{Temperature Deviation} = |\text{Water Temperature} - 28.0|$$
+   * $\text{pH Deviation} = |\text{pH} - 7.5|$
+   * $\text{Temperature Deviation} = |\text{Water Temperature} - 28.0|$
 2. **Cảnh báo thiếu Oxy sinh học (Low Oxygen Indicator):**
    Khi lượng oxy hòa tan giảm xuống dưới ngưỡng $5.0 \text{ mg/L}$, cá sẽ rơi vào trạng thái stress sinh học nghiêm trọng do thiếu oxy (hypoxia). Đặc trưng nhị phân được tạo ra:
-   $$\text{Low Oxygen Indicator} = \begin{cases} 1 & \text{nếu } \text{Dissolved Oxygen} < 5.0 \\\\ 0 & \text{nếu } \text{Dissolved Oxygen} \geq 5.0 \end{cases}$$
+   * $\text{Low Oxygen Indicator} = 1$ nếu $\text{Dissolved Oxygen} < 5.0 \text{ mg/L}$ (ngược lại bằng $0$).
 3. **Chỉ số phân bổ tài nguyên trên đầu cá (Cost Normalization):**
    Để trung hòa sự khác biệt về mật độ nuôi giữa các ao, tổng chi phí điện năng (`Electricity_kWh`) và chi phí lao động (`Labor_Cost_million_VND`) được phân bổ trực tiếp trên mỗi đầu cá trong ao:
-   $$\text{Total Fish} = \text{Stocking Density} \times \text{Pond Size}$$
-   $$\text{Electricity per Fish} = \frac{\text{Electricity Consumption}}{\text{Total Fish}}$$
-   $$\text{Labor Cost per Fish} = \frac{\text{Labor Cost}}{\text{Total Fish}}$$
+   * $\text{Total Fish} = \text{Stocking Density} \times \text{Pond Size}$
+   * $\text{Electricity per Fish} = \frac{\text{Electricity Consumption}}{\text{Total Fish}}$
+   * $\text{Labor Cost per Fish} = \frac{\text{Labor Cost}}{\text{Total Fish}}$
 
 ### Ma trận tương quan đặc trưng
 Sau khi tích hợp các đặc trưng mới, ma trận tương quan được biểu diễn dưới đây:
